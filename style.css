@@ -1,0 +1,74 @@
+body {
+  background: #dcdcdc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial;
+}
+
+/* Marco */
+#marco {
+  border: 2px solid #aaa;
+  padding: 40px;
+  background: #e6e6e6;
+}
+
+/* Grid 2x2 */
+#tablero {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  gap: 30px;
+}
+
+/* Carta */
+.carta {
+  width: 150px;
+  height: 150px;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+/* Contenedor interno */
+.carta-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+/* Volteo */
+.carta.volteada .carta-inner {
+  transform: rotateY(180deg);
+}
+
+/* Caras */
+.cara {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #999;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Frente (imagen) */
+.frente {
+  background: white;
+  transform: rotateY(180deg);
+}
+
+/* Atrás */
+.atras {
+  background: #f2f2f2;
+  font-size: 50px;
+  color: #bbb;
+}
+
+/* Imagen */
+img {
+  width: 90px;
+}
